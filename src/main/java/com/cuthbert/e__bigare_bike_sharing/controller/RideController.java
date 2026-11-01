@@ -8,6 +8,11 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+
 
 import java.time.LocalDate;
 import java.util.List;
@@ -27,7 +32,7 @@ public class RideController {
     public ResponseEntity<String> save(@RequestBody Ride ride){
         String response=rideService.saveRide(ride);
 
-        // I updated here to meet the D requirements
+        // I updated here to check for past dates and double booking before saving
         if("Ride date cannot be in the past".equals(response)){
 
             return new ResponseEntity<>(response,HttpStatus.BAD_REQUEST);
@@ -78,14 +83,14 @@ public class RideController {
         return new ResponseEntity<>(response,HttpStatus.OK);
     }
 
-    // B2. Rides by status
+
     @GetMapping("/by-status")
     public ResponseEntity<List<Ride>> getByStatus(@RequestParam RideStatus status) {
         List<Ride> rides = rideService.getRidesByStatus(status);
         return new ResponseEntity<>(rides, HttpStatus.OK);
     }
 
-    // B3. Rides in a date range
+
     @GetMapping("/between")
     public ResponseEntity<List<Ride>>getRidesBetween(@RequestParam String start,@RequestParam String end){
         LocalDate startDate=LocalDate.parse(start);
@@ -95,7 +100,7 @@ public class RideController {
         return new ResponseEntity<>(rides,HttpStatus.OK);
     }
 
-    // D2: PATCH /api/rides/{id}/status?status=UNLOCKED and here I went for PATCH because we are updating only 1 column in the table
+    // Here I went for PATCH because we are updating only 1 column (status) in the ride table
     @PatchMapping("/{id}/status")
     public ResponseEntity<String> updateStatus(@PathVariable UUID id,@RequestParam RideStatus status){
         String message=rideService.updateRideStatus(id,status);
@@ -109,13 +114,13 @@ public class RideController {
         return new ResponseEntity<>(message,HttpStatus.OK);
     }
 
-    // F1: GET /api/rides/stats/by-status
+
     @GetMapping("/stats/by-status")
     public ResponseEntity<List<Object[]>> getStatsByStatus(){
         return new ResponseEntity<>(rideService.getRidesStatsByStatus(),HttpStatus.OK);
     }
 
-    // F2: PATCH /api/rides/cancel-day?stewardId=...&date=2026-10-20
+    // Cancel all non-returned rides for a steward on a specific date
     @PatchMapping("/cancel-day")
     public ResponseEntity<String> cancelDay(@RequestParam UUID stewardId, @RequestParam String date){
         LocalDate rideDate=LocalDate.parse(date);
@@ -125,22 +130,22 @@ public class RideController {
 
 
 
-    // Bonus 2: GET /api/rides/page?page=0&size=5&sort=rideDate,desc
+    // Split the sort parameter by comma to get the field name and direction
     @GetMapping("/page")
-    public ResponseEntity<org.springframework.data.domain.Page<Ride>> getRidesPage(
+    public ResponseEntity<Page<Ride>> getRidesPage(
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "5") int size,
             @RequestParam(defaultValue = "rideDate,desc") String sort) {
 
         String[] sortParts = sort.split(",");
         String property = sortParts[0];
-        org.springframework.data.domain.Sort.Direction direction =
+        Sort.Direction direction =
                 (sortParts.length > 1 && sortParts[1].equalsIgnoreCase("asc"))
-                        ? org.springframework.data.domain.Sort.Direction.ASC
-                        : org.springframework.data.domain.Sort.Direction.DESC;
+                        ? Sort.Direction.ASC
+                        : Sort.Direction.DESC;
 
-        org.springframework.data.domain.Pageable pageable =
-                org.springframework.data.domain.PageRequest.of(page, size, org.springframework.data.domain.Sort.by(direction, property));
+        Pageable pageable =
+                PageRequest.of(page, size, Sort.by(direction, property));
 
         return new ResponseEntity<>(rideService.getRidesPage(pageable), HttpStatus.OK);
     }

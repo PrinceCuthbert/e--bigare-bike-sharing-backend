@@ -68,7 +68,7 @@ public class RiderController {
     }
 
 
-    // B1. Find riders by lastName
+    //  Find riders by lastName
     @GetMapping("/by-last-name")
     public ResponseEntity<List<Rider>>getByLastName(@RequestParam String lastName){
         List<Rider> riders=riderService.getRidersByLastName(lastName);
@@ -76,7 +76,7 @@ public class RiderController {
         return new ResponseEntity<>(riders,HttpStatus.OK);
     }
 
-    // C4: Riders of a stewards (nukuvuga all riders associated with a certain steward)
+    // Riders of a stewards (nukuvuga all riders associated with a certain steward)
     @GetMapping("/of-steward/{stewardId}")
     public ResponseEntity<?> getRidersOfSteward(@PathVariable UUID stewardId){
         Optional<List<Rider>> riders=riderService.getRidersOfSteward(stewardId);

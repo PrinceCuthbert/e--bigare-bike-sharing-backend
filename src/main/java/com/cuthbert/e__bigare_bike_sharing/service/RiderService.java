@@ -79,17 +79,16 @@ public class RiderService {
         return "Rider deleted successfully";
     }
 
-    // B1.Find riders by lastName
+
     public List<Rider>getRidersByLastName(String lastName){
         return riderRepository.findByLastNameIgnoreCaseOrderByFirstNameAsc(lastName);
     }
 
-    // C4. Get Riders associated with a certain steward
+    //  Get riders associated with a certain steward
     public Optional<List<Rider>> getRidersOfSteward(UUID stewardId){
 
         // Hano we used Optiona,empty instead of null cz we can have to return 2 types of distinguished response
         // either Not Found(steward id is not found) or Found but Empty(to mean there is no riders associated to that steward, niyo mpamvu, here I used Optional.empty();
-        // So If your service simply returned List<Rider>, the controller would receive an empty list [] in both cases and could not tell whether to return 404 or 200.
         if(!stewardRepository.existsById(stewardId)){
             return Optional.empty();
         }

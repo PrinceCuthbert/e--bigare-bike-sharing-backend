@@ -18,7 +18,7 @@ public class RideChargeController {
     @Autowired
     private RideChargeService rideChargeService;
 
-    // E1: POST /api/ride-charges/save?rideId=...
+
     @PostMapping("/save")
     public ResponseEntity<String> save(@RequestParam UUID rideId, @RequestBody RideCharge charge){
         String message=rideChargeService.saveRideCharge(rideId,charge);
@@ -32,14 +32,14 @@ public class RideChargeController {
         return new ResponseEntity<>(message,HttpStatus.CREATED);
     }
 
-    // E2: GET /api/ride-charges/rider/{riderCode}
+
     @GetMapping("/rider/{riderCode}")
     public  ResponseEntity<List<RideCharge>> getByRider(@PathVariable String riderCode){
         List<RideCharge> charges=rideChargeService.getChargesByRiderCode(riderCode);
         return new ResponseEntity<>(charges,HttpStatus.OK);
     }
 
-    // E3: DELETE /api/ride-charges/delete/{id}
+
     @DeleteMapping("/delete/{id}")
     public ResponseEntity<String> delete(@PathVariable UUID id){
         String response=rideChargeService.deleteRideCharge(id);

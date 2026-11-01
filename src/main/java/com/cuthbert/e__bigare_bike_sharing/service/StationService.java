@@ -61,7 +61,7 @@ public class StationService {
     }
 
 
-    // C2: Ndi kwandika service for free stations nukuvuga stations without stewards
+    //  Ndi kwandika service for free stations nukuvuga stations without stewards
     public List<Station>getFreeStations(){
         return stationRepository.findFreeStations();
     }

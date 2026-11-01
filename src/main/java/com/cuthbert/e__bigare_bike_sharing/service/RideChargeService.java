@@ -22,7 +22,7 @@ public class RideChargeService {
     @Autowired
     private RideRepository rideRepository;
 
-    //E1: Write a ride charge
+    // Write a ride charge
     public String saveRideCharge(UUID rideId, RideCharge charge){
         Optional<Ride> thisRide=rideRepository.findById(rideId);
         if( thisRide.isEmpty()){
@@ -39,12 +39,12 @@ public class RideChargeService {
         return "Ride charge saved successfully";
     }
 
-    // E2: History of rider charges
+    //  History of rider charges
     public List<RideCharge> getChargesByRiderCode(String riderCode){
         return rideChargeRepository.findByRiderCodeNewestFirst(riderCode);
     }
 
-    // E3: Delete a ride charge
+    //  Delete a ride charge
     public String deleteRideCharge(UUID id){
         Optional<RideCharge> charge=rideChargeRepository.findById(id);
         if(charge.isEmpty()){

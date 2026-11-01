@@ -12,11 +12,11 @@ import java.util.UUID;
 public interface StewardRepository extends JpaRepository<Steward, UUID> {
     boolean existsByPhone(String phone);
 
-    // C1: Stewards by bike type case-insensitive
+    //  Stewards by bike type case-insensitive
     @Query("SELECT DISTINCT s FROM Steward s JOIN s.bikeTypes b WHERE LOWER(b.name)=LOWER(:name) ")
     List<Steward> findStewardByBikeTypeName(@Param("name") String name);
 
-    //D4: Check if any steward occupies this station(to correspond to the D4== Moving a steward to a new station)
+    // Check if any steward occupies this station before moving a steward to it
     boolean existsByStation(Station station);
 }
 

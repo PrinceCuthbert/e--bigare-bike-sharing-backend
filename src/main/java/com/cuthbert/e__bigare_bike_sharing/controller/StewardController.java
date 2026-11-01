@@ -66,13 +66,13 @@ public class StewardController {
     }
 
 
-    // C1: Stewards by bike type
+
     @GetMapping("/by-bike-type")
     public ResponseEntity<List<Steward>> getByBikeType(@RequestParam String name){
         return  new ResponseEntity<>(stewardService.getStewardsByBikeType(name),HttpStatus.OK);
     }
 
-    // D3: PUT /api/stewards/{stewardId}/bike-types/{bikeTypeId}
+
 
     @PutMapping("/{stewardId}/bike-types/{bikeTypeId}")
     public ResponseEntity<String> addBikeType(@PathVariable UUID stewardId,@PathVariable UUID bikeTypeId){
@@ -87,7 +87,7 @@ public class StewardController {
 
     }
 
-    // D4: PATCH /api/stewards/{stewardId}/station?stationNumber=4
+
     @PatchMapping("/{stewardId}/station")
     public ResponseEntity<String> moveStation(@PathVariable UUID stewardId, @RequestParam int stationNumber) {
      String message=stewardService.moveStewardToStation(stewardId,stationNumber);

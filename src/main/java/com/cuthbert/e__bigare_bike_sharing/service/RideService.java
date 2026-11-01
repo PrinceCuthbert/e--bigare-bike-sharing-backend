@@ -124,17 +124,17 @@ public class RideService {
         return "Ride deleted successfully";
     }
 
-    // B2.Rides by status
+    // Rides by status
     public List<Ride> getRidesByStatus(RideStatus status){
         return rideRepository.findByStatusOrderByRideDateAsc(status);
     }
 
-    // B3. Rides in a date range
+    //  Rides in a date range
     public List<Ride> getRidesBetweenDates(LocalDate start,LocalDate end){
         return rideRepository.findByRideDateBetweenOrderByRideDateAsc(start,end);
     }
 
-    // D2: Status flow, remember we commented/removed the updating ride status in general update to meet the status change flow as per PART D
+    //  Status flow, remember we commented/removed the updating ride status in general update to meet the status change flow as per PART D
     public String updateRideStatus(UUID id, RideStatus newStatus){
         Optional<Ride> ride=rideRepository.findById(id);
         if(ride.isEmpty()){
@@ -160,12 +160,12 @@ public class RideService {
         return "Ride status updated successfully";
     }
 
-    // F1: Get rides stats per status
+    //  Get rides stats per status
     public List<Object[]> getRidesStatsByStatus(){
         return rideRepository.countRidesByStatus();
     }
 
-    // F2: Steward is absent (Transactional bulk update)
+    //  Steward is absent (Transactional bulk update)
     @Transactional
     public String cancelDayRides(UUID stewardId,LocalDate date){
         int updatedCount=rideRepository.cancelRidesForStewardOnDate(stewardId,date);

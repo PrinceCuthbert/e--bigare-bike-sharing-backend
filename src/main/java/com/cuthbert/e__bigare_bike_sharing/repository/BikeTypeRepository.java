@@ -10,7 +10,7 @@ import java.util.UUID;
 public interface BikeTypeRepository extends JpaRepository<BikeType, UUID> {
         boolean existsByNameIgnoreCase(String name);
 
-        // C3: Bike types nobody holds so the equivalent of the postgres query is this: SELECT b.*
+        //  Bike types nobody holds so the equivalent of the postgres query is this: SELECT b.*
         //FROM bike_type b
         //WHERE NOT EXISTS (
         //    SELECT 1

@@ -34,7 +34,10 @@ public class StewardService {
 
         // Attach existing managed Station
         if (steward.getStation() != null && steward.getStation().getId() != null) {
-            stationRepository.findById(steward.getStation().getId()).ifPresent(steward::setStation);
+           Optional<Station> station=stationRepository.findById(steward.getStation().getId());
+           if(station.isPresent()){
+               steward.setStation(station.get());
+           }
         } else {
             steward.setStation(null);
         }
@@ -44,7 +47,10 @@ public class StewardService {
             List<BikeType> managedList = new ArrayList<>();
             for (BikeType bt : steward.getBikeTypes()) {
                 if (bt.getId() != null) {
-                    bikeTypeRepository.findById(bt.getId()).ifPresent(managedList::add);
+                    Optional<BikeType> foundBikeType=bikeTypeRepository.findById(bt.getId());
+                    if(foundBikeType.isPresent()){
+                        managedList.add(foundBikeType.get());
+                    }
                 }
             }
             steward.setBikeTypes(managedList);
@@ -82,7 +88,12 @@ public class StewardService {
         exists.setPhone(updatedSteward.getPhone());
 
         if (updatedSteward.getStation() != null && updatedSteward.getStation().getId() != null) {
-            stationRepository.findById(updatedSteward.getStation().getId()).ifPresent(exists::setStation);
+
+            Optional<Station> station=stationRepository.findById(updatedSteward.getStation().getId());
+
+            if(station.isPresent()){
+                exists.setStation(station.get());
+            }
         } else {
             exists.setStation(null);
         }
@@ -91,7 +102,10 @@ public class StewardService {
             List<BikeType> managedList = new ArrayList<>();
             for (BikeType bt : updatedSteward.getBikeTypes()) {
                 if (bt.getId() != null) {
-                    bikeTypeRepository.findById(bt.getId()).ifPresent(managedList::add);
+                    Optional<BikeType> foundBikeType=bikeTypeRepository.findById(bt.getId());
+                    if(foundBikeType.isPresent()){
+                        managedList.add(foundBikeType.get());
+                    }
                 }
             }
             exists.setBikeTypes(managedList);
@@ -113,12 +127,12 @@ public class StewardService {
     }
 
 
-    // Here is a C1: service for stewards by bike type
+    // Service for stewards by bike type
     public List<Steward> getStewardsByBikeType(String name){
         return stewardRepository.findStewardByBikeTypeName(name);
     }
 
-    // D3: Add one bike type to a steward
+    // Add one bike type to a steward
     public String addBikeTypeToSteward(UUID stewardId,UUID bikeTypeId){
         Optional<Steward> steward=stewardRepository.findById(stewardId);
 
@@ -149,7 +163,7 @@ public class StewardService {
         return "Bike type added to the steward";
     }
 
-    // D4: Move a steward to another station
+    // Move a steward to another station if its free
 
     public String moveStewardToStation(UUID stewardId,int stationNumber){
         Optional<Steward> steward=stewardRepository.findById(stewardId);

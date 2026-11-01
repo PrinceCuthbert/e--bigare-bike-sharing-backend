@@ -13,11 +13,11 @@ public interface RiderRepository extends JpaRepository<Rider, UUID> {
 
     boolean existsByPhone(String phone);
 
-    // B1: Find riders by lastName, case-insensitive, ordered by firstName Ascending
+    //  Find riders by lastName, case-insensitive, ordered by firstName Ascending
     List<Rider> findByLastNameIgnoreCaseOrderByFirstNameAsc(String lastName);
 
 
-    // C4: Distinct riders who have had a ride with this steward
+    // Distinct riders who have had a ride with this steward
     @Query("SELECT DISTINCT r.rider FROM Ride r WHERE r.steward.id = :stewardId")
     List<Rider> findRidersByStewardId(@Param("stewardId") UUID stewardId);
 }
