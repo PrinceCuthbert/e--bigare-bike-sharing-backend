@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -39,7 +40,7 @@ public class StationService {
         }
 
         Station exists=station.get();
-        if (exists.getStationNumber() != updatedStation.getStationNumber() &&
+        if (!Objects.equals(exists.getStationNumber(), updatedStation.getStationNumber() )&&
                 stationRepository.existsByStationNumber(updatedStation.getStationNumber())) {
             return "Station number already exists";
         }

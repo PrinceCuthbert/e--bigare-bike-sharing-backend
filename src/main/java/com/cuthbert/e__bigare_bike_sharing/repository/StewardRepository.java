@@ -13,7 +13,7 @@ public interface StewardRepository extends JpaRepository<Steward, UUID> {
     boolean existsByPhone(String phone);
 
     //  Stewards by bike type case-insensitive
-    @Query("SELECT DISTINCT s FROM Steward s JOIN s.bikeTypes b WHERE LOWER(b.name)=LOWER(:name) ")
+    @Query("SELECT DISTINCT s FROM Steward s JOIN s.bikeTypes b WHERE LOWER(b.name) LIKE LOWER(CONCAT('%',:name, '%'))")
     List<Steward> findStewardByBikeTypeName(@Param("name") String name);
 
     // Check if any steward occupies this station before moving a steward to it
