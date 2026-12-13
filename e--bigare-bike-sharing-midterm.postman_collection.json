@@ -516,7 +516,7 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "http://localhost:8080/api/stewards/by-bike-type?name=city bike",
+              "raw": "http://localhost:8080/api/stewards/by-bike-type?name=electric",
               "protocol": "http",
               "host": [
                 "localhost"
@@ -530,7 +530,7 @@
               "query": [
                 {
                   "key": "name",
-                  "value": "city bike"
+                  "value": "electric"
                 }
               ]
             }
@@ -542,7 +542,7 @@
                 "method": "GET",
                 "header": [],
                 "url": {
-                  "raw": "http://localhost:8080/api/stewards/by-bike-type?name=city bike",
+                  "raw": "http://localhost:8080/api/stewards/by-bike-type?name=electric",
                   "protocol": "http",
                   "host": [
                     "localhost"
@@ -556,13 +556,27 @@
                   "query": [
                     {
                       "key": "name",
-                      "value": "city bike"
+                      "value": "electric"
                     }
                   ]
                 }
               },
+              "status": "",
+              "code": 200,
               "_postman_previewlanguage": "json",
               "header": [
+                {
+                  "key": "Vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Access-Control-Request-Method"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Access-Control-Request-Headers"
+                },
                 {
                   "key": "Content-Type",
                   "value": "application/json"
@@ -573,7 +587,7 @@
                 },
                 {
                   "key": "Date",
-                  "value": "Wed, 28 Oct 2026 13:39:56 GMT"
+                  "value": "Sun, 13 Dec 2026 18:44:52 GMT"
                 },
                 {
                   "key": "Keep-Alive",
@@ -789,6 +803,99 @@
               ],
               "cookie": [],
               "body": "[\n  {\n    \"firstName\": \"Prince\",\n    \"id\": \"8100c6b8-8883-4fd9-8ecb-f0d7a07e0de0\",\n    \"lastName\": \"Ishimwe\",\n    \"phone\": \"0788444441\",\n    \"riderCode\": \"RD-0882\"\n  },\n  {\n    \"firstName\": \"Diane\",\n    \"id\": \"8e997e5f-47b0-4575-8e84-d45883a3dfee\",\n    \"lastName\": \"Uwase\",\n    \"phone\": \"0788444444\",\n    \"riderCode\": \"RD-0885\"\n  },\n  {\n    \"firstName\": \"Claude\",\n    \"id\": \"bd44662f-f011-4388-afcf-c0504835c201\",\n    \"lastName\": \"Murenzi\",\n    \"phone\": \"0788444443\",\n    \"riderCode\": \"RD-0884\"\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "C1.1: Stewards by bike type",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/stewards/by-bike-type?name=city bike",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "stewards",
+                "by-bike-type"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "city bike"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "C1.1: Stewards by bike type",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8080/api/stewards/by-bike-type?name=city bike",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "stewards",
+                    "by-bike-type"
+                  ],
+                  "query": [
+                    {
+                      "key": "name",
+                      "value": "city bike"
+                    }
+                  ]
+                }
+              },
+              "status": "",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Vary",
+                  "value": "Origin"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Access-Control-Request-Method"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Access-Control-Request-Headers"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Transfer-Encoding",
+                  "value": "chunked"
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 13 Dec 2026 18:44:35 GMT"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=60"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n  {\n    \"bikeTypes\": [\n      {\n        \"name\": \"City Bike\",\n        \"id\": \"65b5d258-1c12-4d5a-9c04-7fecd7c45b29\"\n      },\n      {\n        \"name\": \"Electric Bike\",\n        \"id\": \"fe0eacab-bb80-4608-8632-72a9d6837606\"\n      }\n    ],\n    \"firstName\": \"Eric\",\n    \"id\": \"713046bb-3a10-492a-bcfa-42d13cd49302\",\n    \"lastName\": \"Mugisha\",\n    \"phone\": \"0788111111\",\n    \"station\": {\n      \"stationNumber\": 1,\n      \"name\": \"Kigali Heights\",\n      \"id\": \"27c48b0a-ffa4-4ee0-9994-28f72b328f99\"\n    }\n  }\n]"
             }
           ]
         }
@@ -2247,6 +2354,9 @@
         {
           "name": "Bonus 1 (Dashboard Summary)",
           "request": {
+            "auth": {
+              "type": "bearer"
+            },
             "method": "GET",
             "header": [],
             "url": {
