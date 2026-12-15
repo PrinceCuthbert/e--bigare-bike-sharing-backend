@@ -34,6 +34,10 @@ public interface RideRepository extends JpaRepository<Ride, UUID> {
     @Query("UPDATE Ride r SET r.status = com.cuthbert.e__bigare_bike_sharing.model.RideStatus.ABORTED WHERE r.steward.id = :stewardId AND r.rideDate = :date AND r.status != com.cuthbert.e__bigare_bike_sharing.model.RideStatus.RETURNED")
     int cancelRidesForStewardOnDate(@Param("stewardId") UUID stewardId,@Param("date") LocalDate date);
 
+
+    // This was added later while developing frontend to give a user-friendly message whenever we want to delete a steward who still has rides.
+    boolean existsByStewardId(UUID stewardId);
+
     // BONUS QUESTIONS
     long countByRideDate(LocalDate date);
     long countByStatus(RideStatus status);

@@ -4,6 +4,7 @@ import com.cuthbert.e__bigare_bike_sharing.model.BikeType;
 import com.cuthbert.e__bigare_bike_sharing.model.Station;
 import com.cuthbert.e__bigare_bike_sharing.model.Steward;
 import com.cuthbert.e__bigare_bike_sharing.repository.BikeTypeRepository;
+import com.cuthbert.e__bigare_bike_sharing.repository.RideRepository;
 import com.cuthbert.e__bigare_bike_sharing.repository.StationRepository;
 import com.cuthbert.e__bigare_bike_sharing.repository.StewardRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -26,6 +27,11 @@ public class StewardService {
 
     @Autowired
     private BikeTypeRepository bikeTypeRepository;
+
+    @Autowired
+    private RideRepository rideRepository;
+
+
 
     public String saveSteward(Steward steward) {
         if (steward.getPhone() != null && stewardRepository.existsByPhone(steward.getPhone())) {
@@ -122,6 +128,12 @@ public class StewardService {
         if(steward.isEmpty()){
             return "The steward with that id does not exist";
         }
+
+        // NEW: any ride (any status) points to this steward, so the database would refuse the delete (This was introduced from frontend development to keep the history.
+        if (rideRepository.existsByStewardId(id)) {
+            return "Steward has rides and cannot be deleted for sake of keeping history";
+        }
+
         stewardRepository.delete(steward.get());
         return "Steward deleted successfully";
     }

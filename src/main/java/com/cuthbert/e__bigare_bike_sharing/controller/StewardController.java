@@ -62,6 +62,11 @@ public class StewardController {
         if("The steward with that id does not exist".equals(response)){
             return new ResponseEntity<>(response,HttpStatus.NOT_FOUND);
         }
+        // NEW
+        if ("Steward has rides and cannot be deleted for sake of keeping history".equals(response)) {
+            return new ResponseEntity<>(response, HttpStatus.CONFLICT);
+        }
+
         return new ResponseEntity<>(response,HttpStatus.OK);
     }
 
